@@ -51,7 +51,8 @@ img{max-width:100%;display:block}
 .hero__stats strong{display:block;font-size:1.6rem;color:var(--accent)}
 .hero__stats span{font-size:.85rem;opacity:.85}
 .hero__visual{display:flex;justify-content:center}
-.hero__card{width:260px;height:260px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:32px;display:flex;align-items:center;justify-content:center;font-size:6rem;animation:float 4s ease-in-out infinite}
+.hero__card{width:320px;height:320px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:32px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.35);animation:float 4s ease-in-out infinite}
+.hero__card img{width:100%;height:100%;object-fit:cover}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 
 /* Beneficios */
@@ -68,17 +69,30 @@ img{max-width:100%;display:block}
 .section-head h2{font-size:2.2rem;font-weight:700;margin-bottom:10px}
 .section-head p{color:var(--gray)}
 
-/* Productos */
+/* Producto - showcase */
 .products{padding:80px 0}
-.products__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.product{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
-.product:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
-.product__img{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,#e0f2fe,#ede9fe)}
-.product__body{padding:22px;display:flex;flex-direction:column;flex:1}
-.product__body h3{font-size:1.1rem;margin-bottom:6px}
-.product__desc{color:var(--gray);font-size:.9rem;margin-bottom:14px;flex:1}
-.product__price{font-size:1.4rem;font-weight:700;color:var(--primary);margin-bottom:14px}
-.product .btn{width:100%;text-align:center}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.gallery__main{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#f1f5f9;aspect-ratio:1/1}
+.gallery__main img{width:100%;height:100%;object-fit:cover}
+.gallery__thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.thumb{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:#f1f5f9;aspect-ratio:1/1;transition:.2s}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb:hover{border-color:var(--accent)}
+.thumb.is-active{border-color:var(--primary)}
+
+.showcase__info h3{font-size:1.8rem;font-weight:700;margin-bottom:8px}
+.rating{color:var(--accent);font-size:1.1rem;margin-bottom:16px}
+.rating span{color:var(--gray);font-size:.9rem;margin-left:6px}
+.price{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.price__now{font-size:2.2rem;font-weight:800;color:var(--primary)}
+.price__old{font-size:1.2rem;color:var(--gray);text-decoration:line-through}
+.price__off{background:#dcfce7;color:#16a34a;font-weight:700;padding:4px 12px;border-radius:50px;font-size:.9rem}
+.showcase__desc{color:var(--gray);margin-bottom:18px}
+.features{list-style:none;margin-bottom:26px}
+.features li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid #eef2f7}
+.features li::before{content:"✔";position:absolute;left:0;color:#16a34a;font-weight:700}
+.showcase__cta{display:inline-block;width:100%;text-align:center}
+.showcase__note{text-align:center;color:var(--gray);font-size:.9rem;margin-top:12px}
 
 /* Testimonios */
 .testimonials{padding:80px 0;background:var(--light)}
@@ -107,13 +121,14 @@ img{max-width:100%;display:block}
   .hero__actions,.hero__stats{justify-content:center}
   .hero__visual{order:-1}
   .benefits__grid{grid-template-columns:repeat(2,1fr)}
-  .products__grid,.testimonials__grid{grid-template-columns:repeat(2,1fr)}
+  .testimonials__grid{grid-template-columns:repeat(2,1fr)}
+  .showcase{grid-template-columns:1fr;gap:32px}
 }
 @media(max-width:640px){
   .nav{position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;gap:16px;box-shadow:var(--shadow);transform:translateY(-150%);transition:.3s;opacity:0;pointer-events:none}
   .nav.open{transform:translateY(0);opacity:1;pointer-events:auto}
   .nav__toggle{display:block}
   .hero h1{font-size:2.2rem}
-  .benefits__grid,.products__grid,.testimonials__grid{grid-template-columns:1fr}
+  .benefits__grid,.testimonials__grid{grid-template-columns:1fr}
   .hero__stats{gap:20px}
 }

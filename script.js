@@ -6,27 +6,33 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.cla
 
 // Número de WhatsApp de J&M Innova Colombia (con código de país 57)
 const WHATSAPP = '573212692707';
-const waBase = `https://wa.me/${WHATSAPP}?text=`;
 
-// Producto principal y sus variantes (colores). Reemplaza precios/fotos según tu oferta.
-const variantes = [
-  { emoji: '🎒', nombre: 'Bolso Deportivo GYM con Imán — Negro', desc: 'Compartimento independiente para zapatos, separador seco/húmedo y cierre magnético.', precio: '$79.900' },
-  { emoji: '🎒', nombre: 'Bolso Deportivo GYM con Imán — Azul', desc: 'Resistente al agua, gran capacidad y diseño ligero para el gym o viajes.', precio: '$79.900' },
-  { emoji: '🎒', nombre: 'Bolso Deportivo GYM con Imán — Gris', desc: 'Correa ajustable acolchada y múltiples bolsillos organizadores.', precio: '$79.900' },
+// Fotos reales del producto (CDN de Dropi)
+const fotos = [
+  'https://d39ru7awumhhs2.cloudfront.net/colombia/products/2129439/1776201186IMG_8531.jpg',
+  'https://d39ru7awumhhs2.cloudfront.net/colombia/products/2129439/1776201186IMG_8525.jpg',
+  'https://d39ru7awumhhs2.cloudfront.net/colombia/products/2129439/1776201186IMG_8527.jpg',
+  'https://d39ru7awumhhs2.cloudfront.net/colombia/products/2129439/1776201188IMG_8514.jpg',
+  'https://d39ru7awumhhs2.cloudfront.net/colombia/products/2129439/1776201186IMG_8516.jpg',
+  'https://d39ru7awumhhs2.cloudfront.net/colombia/products/2129439/1776201186IMG_8521.jpg',
 ];
 
-const grid = document.getElementById('productsGrid');
-grid.innerHTML = variantes.map(p => `
-  <article class="product">
-    <div class="product__img">${p.emoji}</div>
-    <div class="product__body">
-      <h3>${p.nombre}</h3>
-      <p class="product__desc">${p.desc}</p>
-      <div class="product__price">${p.precio}</div>
-      <a class="btn btn--primary" target="_blank" rel="noopener"
-         href="${waBase}${encodeURIComponent('Hola J&M Innova, quiero pedir el ' + p.nombre)}">
-        Pedir contraentrega
-      </a>
-    </div>
-  </article>
-`).join('');
+// Galería: render de miniaturas y cambio de imagen principal
+const mainImg = document.getElementById('mainImg');
+const thumbs = document.getElementById('thumbs');
+
+if (thumbs && mainImg) {
+  thumbs.innerHTML = fotos.map((src, i) => `
+    <button class="thumb${i === 0 ? ' is-active' : ''}" data-src="${src}" aria-label="Ver foto ${i + 1}">
+      <img src="${src}" alt="Bolso Deportivo GYM con Imán - foto ${i + 1}" loading="lazy" />
+    </button>
+  `).join('');
+
+  thumbs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.thumb');
+    if (!btn) return;
+    mainImg.src = btn.dataset.src;
+    thumbs.querySelectorAll('.thumb').forEach(t => t.classList.remove('is-active'));
+    btn.classList.add('is-active');
+  });
+}
