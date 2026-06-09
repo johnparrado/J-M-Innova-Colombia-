@@ -8,20 +8,24 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
 
-  <!-- Header / Navegación -->
+  <!-- Barra de anuncio -->
+  <div class="announce">🇨🇴 Envío a toda Colombia · Pago contraentrega · Garantía incluida</div>
+
+  <!-- Header -->
   <header class="header">
     <div class="container header__inner">
       <a href="#inicio" class="logo">J&amp;M <span>Innova</span></a>
       <nav class="nav" id="nav">
-        <a href="#productos">Productos</a>
+        <a href="#producto">Producto</a>
         <a href="#beneficios">Beneficios</a>
-        <a href="#testimonios">Testimonios</a>
-        <a href="#contacto" class="nav__cta">Contáctanos</a>
+        <a href="#testimonios">Opiniones</a>
+        <a href="#faq">Preguntas</a>
       </nav>
+      <a href="#producto" class="btn btn--primary btn--sm header__cta">Pedir ahora</a>
       <button class="nav__toggle" id="navToggle" aria-label="Abrir menú">&#9776;</button>
     </div>
   </header>
@@ -30,47 +34,51 @@
   <section class="hero" id="inicio">
     <div class="container hero__inner">
       <div class="hero__content">
-        <span class="badge">🇨🇴 Pago contraentrega en toda Colombia</span>
-        <h1>Bolso Deportivo GYM <span class="highlight">con Imán</span></h1>
-        <p>Lleva todo organizado: compartimento independiente para zapatos, separador seco/húmedo y práctico cierre magnético. Ideal para el gym, viajes y el día a día.</p>
+        <span class="pill">★★★★★ <i>+5.000 clientes felices</i></span>
+        <h1>El bolso de gym que lo <span class="grad">organiza todo</span></h1>
+        <p class="hero__sub">Compartimento aparte para tus zapatos, separador seco/húmedo y cierre con imán. Resistente, amplio y con un diseño que enamora.</p>
+        <div class="hero__price">
+          <span class="hero__now">$79.900</span>
+          <span class="hero__old">$129.900</span>
+          <span class="tag-off">Ahorra 38%</span>
+        </div>
         <div class="hero__actions">
-          <a href="#productos" class="btn btn--primary">Pedir ahora</a>
-          <a href="#contacto" class="btn btn--ghost">Preguntar por WhatsApp</a>
+          <a href="https://wa.me/573212692707?text=Hola%20J%26M%20Innova%2C%20quiero%20pedir%20el%20Bolso%20Deportivo%20GYM%20con%20Im%C3%A1n%20%28pago%20contraentrega%29" target="_blank" rel="noopener" class="btn btn--primary btn--lg">💬 Pedir contraentrega</a>
+          <a href="#producto" class="btn btn--outline btn--lg">Ver detalles</a>
         </div>
-        <div class="hero__stats">
-          <div><strong>+5.000</strong><span>Clientes felices</span></div>
-          <div><strong>4.9★</strong><span>Calificación</span></div>
-          <div><strong>Contra</strong><span>entrega</span></div>
-        </div>
+        <ul class="hero__trust">
+          <li>💵 Pagas al recibir</li>
+          <li>🚚 Envío nacional</li>
+          <li>🛡️ Garantía</li>
+        </ul>
       </div>
       <div class="hero__visual">
-        <div class="hero__card">
+        <div class="hero__blob"></div>
+        <div class="hero__frame">
           <img src="https://d39ru7awumhhs2.cloudfront.net/colombia/products/2129439/1776201186IMG_8531.jpg" alt="Bolso Deportivo GYM con Imán J&M Innova Colombia" loading="eager" />
         </div>
+        <div class="hero__chip hero__chip--1">🧲 Cierre con imán</div>
+        <div class="hero__chip hero__chip--2">👟 Espacio para zapatos</div>
       </div>
     </div>
   </section>
 
-  <!-- Beneficios -->
-  <section class="benefits" id="beneficios">
-    <div class="container">
-      <div class="benefits__grid">
-        <div class="benefit"><span>🚚</span><h3>Envío a toda Colombia</h3><p>Recibe tu pedido donde estés, rápido y seguro.</p></div>
-        <div class="benefit"><span>💵</span><h3>Pago contraentrega</h3><p>Paga cuando recibas tu producto en casa.</p></div>
-        <div class="benefit"><span>✅</span><h3>Garantía real</h3><p>Productos con garantía y soporte directo.</p></div>
-        <div class="benefit"><span>💬</span><h3>Atención cercana</h3><p>Te asesoramos por WhatsApp en minutos.</p></div>
-      </div>
+  <!-- Strip de confianza -->
+  <div class="strip">
+    <div class="container strip__inner">
+      <span>★ 4.9/5 valoración</span>
+      <span>•</span>
+      <span>Pago 100% contraentrega</span>
+      <span>•</span>
+      <span>Despacho en 24h</span>
+      <span>•</span>
+      <span>Soporte por WhatsApp</span>
     </div>
-  </section>
+  </div>
 
   <!-- Producto -->
-  <section class="products" id="productos">
+  <section class="product" id="producto">
     <div class="container">
-      <div class="section-head">
-        <h2>Bolso Deportivo GYM con Imán</h2>
-        <p>Mira el producto en detalle y haz tu pedido por WhatsApp con pago contraentrega.</p>
-      </div>
-
       <div class="showcase">
         <!-- Galería -->
         <div class="gallery">
@@ -82,29 +90,46 @@
 
         <!-- Info -->
         <div class="showcase__info">
-          <h3>Bolso Deportivo GYM con Imán</h3>
-          <div class="rating">★★★★★ <span>(4.9 / 5)</span></div>
+          <span class="eyebrow">J&amp;M Innova Colombia</span>
+          <h2>Bolso Deportivo GYM con Imán</h2>
+          <div class="rating">★★★★★ <span>4.9 · 312 reseñas</span></div>
           <div class="price">
             <span class="price__now">$79.900</span>
             <span class="price__old">$129.900</span>
             <span class="price__off">-38%</span>
           </div>
           <p class="showcase__desc">
-            Maleta deportiva multifuncional ideal para el gym, viajes y el día a día.
-            Mantén todo organizado y separado gracias a su diseño inteligente.
+            Maleta deportiva multifuncional, ideal para el gym, viajes y el día a día.
+            Mantén la ropa, los zapatos y lo mojado siempre separados.
           </p>
           <ul class="features">
             <li>Compartimento independiente para zapatos</li>
             <li>Separador seco / húmedo</li>
             <li>Práctico cierre con imán</li>
             <li>Material resistente al agua</li>
-            <li>Gran capacidad y correa ajustable acolchada</li>
+            <li>Gran capacidad y correa acolchada ajustable</li>
           </ul>
           <a class="btn btn--primary btn--lg showcase__cta"
              href="https://wa.me/573212692707?text=Hola%20J%26M%20Innova%2C%20quiero%20pedir%20el%20Bolso%20Deportivo%20GYM%20con%20Im%C3%A1n%20%28pago%20contraentrega%29"
              target="_blank" rel="noopener">💬 Pedir contraentrega</a>
-          <p class="showcase__note">💵 Pagas al recibir · 🚚 Envío a toda Colombia</p>
+          <p class="showcase__note">💵 Pagas al recibir · 🚚 Envío a toda Colombia · 🛡️ Garantía</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios / Por qué -->
+  <section class="benefits" id="beneficios">
+    <div class="container">
+      <div class="section-head">
+        <h2>Por qué te va a encantar</h2>
+        <p>Pensado para que entrenar y viajar sea más fácil y ordenado.</p>
+      </div>
+      <div class="benefits__grid">
+        <div class="benefit"><div class="benefit__ic">👟</div><h3>Zapatos aparte</h3><p>Compartimento independiente y ventilado para tus tenis.</p></div>
+        <div class="benefit"><div class="benefit__ic">💧</div><h3>Seco / húmedo</h3><p>Separa la ropa mojada del resto sin complicaciones.</p></div>
+        <div class="benefit"><div class="benefit__ic">🧲</div><h3>Cierre con imán</h3><p>Abre y cierra en segundos, súper práctico.</p></div>
+        <div class="benefit"><div class="benefit__ic">🎒</div><h3>Gran capacidad</h3><p>Espacio de sobra con bolsillos organizadores.</p></div>
       </div>
     </div>
   </section>
@@ -114,39 +139,63 @@
     <div class="container">
       <div class="section-head">
         <h2>Lo que dicen nuestros clientes</h2>
+        <p>Miles de colombianos ya entrenan con su J&amp;M Innova.</p>
       </div>
       <div class="testimonials__grid">
-        <blockquote class="testimonial"><p>"Excelente atención y el producto llegó súper rápido. ¡Recomendados!"</p><cite>— Laura G., Medellín</cite></blockquote>
-        <blockquote class="testimonial"><p>"La calidad superó mis expectativas. Volveré a comprar."</p><cite>— Andrés R., Bogotá</cite></blockquote>
-        <blockquote class="testimonial"><p>"Me asesoraron por WhatsApp y resolvieron todas mis dudas."</p><cite>— Catalina M., Cali</cite></blockquote>
+        <blockquote class="testimonial"><div class="stars">★★★★★</div><p>"Excelente atención y el producto llegó súper rápido. ¡Recomendados!"</p><cite>Laura G. · Medellín</cite></blockquote>
+        <blockquote class="testimonial"><div class="stars">★★★★★</div><p>"La calidad superó mis expectativas. El espacio para los zapatos es lo mejor."</p><cite>Andrés R. · Bogotá</cite></blockquote>
+        <blockquote class="testimonial"><div class="stars">★★★★★</div><p>"Me asesoraron por WhatsApp y pagué al recibir. Todo perfecto."</p><cite>Catalina M. · Cali</cite></blockquote>
       </div>
     </div>
   </section>
 
-  <!-- CTA / Contacto -->
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <details class="qa"><summary>¿Cómo realizo el pago?</summary><p>Pagas <strong>contraentrega</strong>: recibes el producto en tu casa y pagas en ese momento. Sin riesgos.</p></details>
+      <details class="qa"><summary>¿Hacen envíos a toda Colombia?</summary><p>Sí, despachamos a todo el país. El tiempo de entrega suele ser de 1 a 4 días hábiles según tu ciudad.</p></details>
+      <details class="qa"><summary>¿Tiene garantía?</summary><p>Claro, el producto cuenta con garantía. Cualquier inconveniente lo resolvemos por WhatsApp.</p></details>
+      <details class="qa"><summary>¿Cómo hago mi pedido?</summary><p>Solo da clic en "Pedir contraentrega", te escribimos por WhatsApp y confirmamos tus datos de envío.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA final -->
   <section class="cta" id="contacto">
     <div class="container cta__inner">
       <h2>¿Listo para pedir el tuyo?</h2>
-      <p>Escríbenos por WhatsApp, elige tu color y paga contraentrega al recibir.</p>
-      <a href="https://wa.me/573212692707?text=Hola%20J%26M%20Innova%2C%20quiero%20pedir%20el%20Bolso%20Deportivo%20GYM%20con%20Im%C3%A1n" class="btn btn--primary btn--lg" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+      <p>Escríbenos por WhatsApp y paga contraentrega al recibir.</p>
+      <a href="https://wa.me/573212692707?text=Hola%20J%26M%20Innova%2C%20quiero%20pedir%20el%20Bolso%20Deportivo%20GYM%20con%20Im%C3%A1n" class="btn btn--light btn--lg" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer__inner">
-      <div>
+      <div class="footer__brand">
         <span class="logo logo--light">J&amp;M <span>Innova</span></span>
-        <p>Innovación que transforma. Colombia.</p>
+        <p>Innovación que transforma. Colombia 🇨🇴</p>
       </div>
       <div class="footer__links">
-        <a href="#productos">Productos</a>
+        <a href="#producto">Producto</a>
         <a href="#beneficios">Beneficios</a>
+        <a href="#faq">Preguntas</a>
         <a href="#contacto">Contacto</a>
       </div>
     </div>
     <div class="footer__bottom">© 2026 J&amp;M Innova Colombia. Todos los derechos reservados.</div>
   </footer>
+
+  <!-- Barra de compra fija (móvil) -->
+  <div class="buybar">
+    <div class="buybar__info">
+      <span class="buybar__price">$79.900</span>
+      <span class="buybar__old">$129.900</span>
+    </div>
+    <a href="https://wa.me/573212692707?text=Hola%20J%26M%20Innova%2C%20quiero%20pedir%20el%20Bolso%20Deportivo%20GYM%20con%20Im%C3%A1n%20%28pago%20contraentrega%29" target="_blank" rel="noopener" class="btn btn--primary buybar__btn">💬 Pedir ahora</a>
+  </div>
 
   <script src="script.js"></script>
 </body>
